@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayden Fournier, Mechanical Engineering</title>
+<meta name="claude:search" content="A personal portfolio website for a mechanical engineering student, showing co-op experience, design projects, education and skills. Visitors scroll through a hero with an illustrated robot arm drawing, key figures, a timeline of work, project cards and skill bars. It looks like an engineering drawing in orange and purple on white, similar to a resume site or personal homepage.">
+<meta name="description" content="Ayden Fournier: mechanical engineering student at Clemson University. Manufacturing engineering co-op at Itron, robotics tooling and station design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Archivo+Narrow:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141019);
+--ink:light-dark(#1d1722,#efeaf4);
+--mute:light-dark(#5b5363,#b5abc0);
+--line:light-dark(#e6e0ea,#2e2636);
+--panel:light-dark(#f6f3f8,#1d1724);
+--org:#f56600;
+--pur:light-dark(#522d80,#2a1745);
+--pur2:light-dark(#3e1f63,#1f1034);
+--on:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.5vw,46px);font-weight:800;margin-bottom:28px}
+h3{font-size:20px;font-weight:600;line-height:1.25}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,8vw,96px) 0}
+.lab{font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:600;color:var(--org);font-size:15px;margin:0 0 6px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--pur2);color:var(--on)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+nav .me{font-weight:800;text-decoration:none;font-size:18px;margin-right:auto;white-space:nowrap}
+nav .me span{color:var(--org)}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav ul a{display:block;padding:10px 12px;text-decoration:none;font-size:15px;border-radius:6px;white-space:nowrap}
+nav ul a:hover,nav ul a:focus-visible{background:rgba(255,255,255,.12)}
+@media(max-width:720px){nav .wrap{flex-wrap:wrap;gap:0;padding-top:6px}nav ul{width:100%;margin:0 -12px}}
+
+/* hero */
+.hero{background:var(--pur);color:var(--on);padding:clamp(40px,6vw,72px) 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);max-width:34em;color:#e9e1f3;margin:18px 0 26px}
+.hero .lede b{color:var(--on)}
+.tag{display:inline-block;background:var(--org);color:#1d1722;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:clamp(40px,6vw,72px)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--org)}
+.btn.p{background:var(--org);color:#1d1722}
+.btn.s{color:var(--on)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.art{align-self:end}
+.art svg{display:block;width:100%;height:auto}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:560px;margin:0 auto;width:100%}}
+
+/* figures */
+.figs{background:var(--org);color:#1d1722;padding:0}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fig{padding:26px 18px;border-left:2px solid rgba(29,23,34,.18)}
+.fig:first-child{border-left:0;padding-left:0}
+.fig b{display:block;font-size:clamp(28px,3.6vw,42px);font-weight:800;line-height:1.05}
+.fig span{font-size:15px;font-weight:500}
+@media(max-width:720px){.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{border-left:0;padding-left:0;border-top:2px solid rgba(29,23,34,.18)}.fig:nth-child(-n+2){border-top:0}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,64px)}
+.about p{margin:0 0 16px;max-width:65ch}
+.about h2{margin-bottom:12px}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+
+/* timeline */
+#experience{background:var(--panel)}
+.tl{position:relative;display:grid;gap:22px}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:26px}
+.job.next{border:2px solid var(--org)}
+.when{font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:600;color:var(--mute);font-size:15px}
+.when b{display:block;color:var(--org);font-size:17px;margin-bottom:2px}
+.job h3{margin-bottom:2px}
+.org{color:var(--mute);margin:0 0 12px;font-size:16px}
+.job ul{margin:0;padding-left:20px}
+.job li{margin-bottom:8px}
+.job li::marker{color:var(--org)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:13px;font-weight:600;background:var(--panel);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+@media(max-width:720px){.job{grid-template-columns:minmax(0,1fr);gap:8px;padding:20px}}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card .pic{background:var(--pur);aspect-ratio:16/8;display:grid;place-items:center}
+.card .pic svg{width:100%;height:100%}
+.card .bd{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.card .res{margin-top:auto;font-weight:600;color:var(--ink);padding-top:8px;border-top:1px solid var(--line)}
+.card .res b{color:var(--org)}
+
+/* education + skills */
+#education{background:var(--pur);color:var(--on)}
+#education .lab{color:var(--org)}
+.ed{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.ed p{color:#e9e1f3;margin:0 0 10px}
+.ed ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.ed li{padding:12px 16px;background:rgba(255,255,255,.08);border-radius:8px}
+.ed li b{display:block}
+.ed li span{font-size:15px;color:#d7cce5}
+.cert{margin-top:22px;padding:18px;border:2px solid var(--org);border-radius:10px}
+.cert b{font-size:19px}
+@media(max-width:820px){.ed{grid-template-columns:minmax(0,1fr)}}
+
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 48px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
+.row .n{font-weight:600}
+.row .l{font-size:14px;color:var(--mute)}
+.bar{grid-column:1/-1;height:10px;background:var(--panel);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--org);border-radius:999px}
+.bar i.m{background:light-dark(#522d80,#9b74cf)}
+@media(max-width:720px){.sk{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+#contact{background:var(--pur2);color:var(--on)}
+.ct{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.ct p{color:#e9e1f3;max-width:50ch;margin:0}
+.links{display:grid;gap:12px}
+.links a{display:flex;flex-direction:column;padding:16px 20px;border-radius:10px;background:rgba(255,255,255,.08);text-decoration:none;min-height:44px}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.15);outline:2px solid var(--org)}
+.links small{color:var(--org);font-weight:600;font-size:14px}
+.links span{font-weight:600;overflow-wrap:anywhere}
+@media(max-width:820px){.ct{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--pur2);color:#b9aac9;font-size:14px;border-top:1px solid rgba(255,255,255,.12)}
+footer .wrap{padding-top:20px;padding-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="#top">Ayden <span>Fournier</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag">Manufacturing engineering co-op at Itron</span>
+      <h1>Ayden Fournier</h1>
+      <p class="lede">Mechanical engineering student at <b>Clemson University</b>. I design manufacturing stations, robotic tooling and safety guarding that make production lines faster, safer and cheaper to run,.</p>
+      <div class="btns">
+        <a class="btn p" href="#projects">See my projects</a>
+        <a class="btn s" href="https://www.linkedin.com/in/ayden-fournier" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <!-- Drawing: industrial robot arm with end-of-arm tool, dimensioned like a technical drawing -->
+      <svg viewBox="0 0 560 420" font-family="Archivo Narrow, Archivo, sans-serif">
+        <defs>
+          <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity=".07"/></pattern>
+          <marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#f56600"/></marker>
+        </defs>
+        <rect width="560" height="420" fill="url(#g)"/>
+        <!-- floor -->
+        <path d="M20 400H540" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/>
+        <path d="M40 400l-12 12M70 400l-12 12M100 400l-12 12M130 400l-12 12M160 400l-12 12M190 400l-12 12M220 400l-12 12M250 400l-12 12M280 400l-12 12M310 400l-12 12M340 400l-12 12M370 400l-12 12M400 400l-12 12M430 400l-12 12M460 400l-12 12M490 400l-12 12M520 400l-12 12" stroke="#ffffff" stroke-opacity=".2"/>
+        <!-- base -->
+        <rect x="90" y="360" width="120" height="40" rx="4" fill="#3e1f63" stroke="#fff" stroke-width="2"/>
+        <rect x="112" y="322" width="76" height="40" rx="6" fill="#6a3fa0" stroke="#fff" stroke-width="2"/>
+        <circle cx="150" cy="318" r="24" fill="#f56600" stroke="#fff" stroke-width="2"/>
+        <circle cx="150" cy="318" r="8" fill="#3e1f63"/>
+        <!-- lower arm -->
+        <path d="M134 306L228 150L262 168L168 326Z" fill="#ffffff" stroke="#3e1f63" stroke-width="2"/>
+        <path d="M150 300L236 160" stroke="#f56600" stroke-width="3" stroke-dasharray="6 6"/>
+        <circle cx="244" cy="160" r="26" fill="#f56600" stroke="#fff" stroke-width="2"/>
+        <circle cx="244" cy="160" r="9" fill="#3e1f63"/>
+        <!-- upper arm -->
+        <path d="M244 136L400 118L404 156L248 184Z" fill="#ffffff" stroke="#3e1f63" stroke-width="2"/>
+        <rect x="392" y="112" width="34" height="50" rx="6" fill="#6a3fa0" stroke="#fff" stroke-width="2"/>
+        <!-- wrist -->
+        <circle cx="430" cy="137" r="16" fill="#f56600" stroke="#fff" stroke-width="2"/>
+        <rect x="420" y="150" width="20" height="26" fill="#ffffff" stroke="#3e1f63" stroke-width="2"/>
+        <!-- end of arm tool -->
+        <rect x="392" y="176" width="76" height="16" rx="3" fill="#f56600" stroke="#fff" stroke-width="2"/>
+        <path d="M398 192v38h12v-26M462 192v38h-12v-26" fill="#ffffff" stroke="#3e1f63" stroke-width="2" stroke-linejoin="round"/>
+        <!-- lightening pockets on EOAT plate -->
+        <circle cx="414" cy="184" r="3.5" fill="#3e1f63"/><circle cx="430" cy="184" r="3.5" fill="#3e1f63"/><circle cx="446" cy="184" r="3.5" fill="#3e1f63"/>
+        <!-- part being picked -->
+        <rect x="410" y="232" width="40" height="22" rx="3" fill="#6a3fa0" stroke="#fff" stroke-width="2"/>
+        <!-- conveyor -->
+        <rect x="330" y="300" width="200" height="16" rx="8" fill="#3e1f63" stroke="#fff" stroke-width="2"/>
+        <circle cx="346" cy="308" r="5" fill="#fff"/><circle cx="514" cy="308" r="5" fill="#fff"/>
+        <path d="M350 316v84M510 316v84" stroke="#fff" stroke-width="2"/>
+        <rect x="466" y="278" width="34" height="22" rx="3" fill="#6a3fa0" stroke="#fff" stroke-width="2"/>
+        <rect x="372" y="278" width="34" height="22" rx="3" fill="#6a3fa0" stroke="#fff" stroke-width="2"/>
+        <!-- dimension: callout to EOAT -->
+        <path d="M472 184H520V70" fill="none" stroke="#f56600" stroke-width="1.5"/>
+        <circle cx="472" cy="184" r="3" fill="#f56600"/>
+        <text x="520" y="40" fill="#ffffff" font-size="15" font-weight="600" text-anchor="end">End-of-arm tool</text>
+        <text x="520" y="62" fill="#f56600" font-size="17" font-weight="600" text-anchor="end">13.7 → 10.8 kg</text>
+        <!-- dimension line on arm reach -->
+        <path d="M150 90H430" stroke="#f56600" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+        <path d="M150 84v24M430 84v24" stroke="#f56600" stroke-opacity=".6"/>
+        <text x="290" y="80" fill="#ffffff" fill-opacity=".85" font-size="14" text-anchor="middle">Reach</text>
+        <!-- rotation arc on base -->
+        <path d="M108 300a48 48 0 0 1 22 -38" fill="none" stroke="#f56600" stroke-width="1.5" marker-end="url(#a)"/>
+        <text x="34" y="272" fill="#ffffff" fill-opacity=".85" font-size="14">6-axis</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="figs" role="list" aria-label="Highlights">
+  <div class="wrap">
+    <div class="fig" role="listitem"><b>$112k</b><span>annual savings from a station I designed</span></div>
+    <div class="fig" role="listitem"><b>21%</b><span>lighter robot end-of-arm tool</span></div>
+    <div class="fig" role="listitem"><b>3.71</b><span>GPA, Clemson ME</span></div>
+    <div class="fig" role="listitem"><b>3</b><span>co-op rotations, third starting spring 2027</span></div>
+  </div>
+</div>
+
+<main>
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <p class="lab">About</p>
+      <h2>Hands-on engineering, measured in results</h2>
+    </div>
+    <div>
+      <p>I'm a mechanical engineering student at Clemson University, graduating in spring 2028. Through two rotations as a manufacturing engineering co-op at Itron I've owned real projects from first sketch to bill of materials: a new production station, a lighter end-of-arm tool for an industrial robot, safety guarding and a de-soldering station for tech repair.</p>
+      <p>All of that work has been at Itron, and this spring I'm heading back for my third rotation. Before co-op, I volunteered with Clemson Engineers for Developing Communities, surveying sites and working with stakeholders on a community project.</p>
+      <p>I'm a Certified SolidWorks Associate, and I'm active in Clemson ASME, Clemson STEM Start and the Clemson Bodybuilding Club.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <p class="lab">Experience</p>
+    <h2>Where I've worked</h2>
+    <div class="tl" id="jobs"></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <p class="lab">Projects</p>
+    <h2>Things I've designed and built</h2>
+    <div class="grid" id="cards"></div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap ed">
+    <div>
+      <p class="lab">Education</p>
+      <h2>Clemson University</h2>
+      <p>Bachelor of Science in Mechanical Engineering, expected spring 2028. Currently a junior, 3.71 GPA.</p>
+      <div class="cert"><b>Certified SolidWorks Associate</b><p style="margin:4px 0 0">Dassault Systèmes, December 2023</p></div>
+    </div>
+    <div>
+      <p class="lab">Involvement</p>
+      <ul>
+        <li><b>Engineers for Developing Communities</b><span>Group and project member, 2024 to 2025</span></li>
+        <li><b>American Society of Mechanical Engineers</b><span>Clemson student chapter</span></li>
+        <li><b>Clemson STEM Start</b><span>Member</span></li>
+        <li><b>Clemson Bodybuilding Club</b><span>Member</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <p class="lab">Skills</p>
+    <h2>Tools I work with</h2>
+    <div class="sk" id="sk"></div>
+  </div>
+</section>
+</main>
+
+<section id="contact">
+  <div class="wrap ct">
+    <div>
+      <p class="lab">Contact</p>
+      <h2>Let's talk</h2>
+      <p>I'm always glad to hear about co-op, internship and full-time opportunities in mechanical, manufacturing and design engineering.</p>
+    </div>
+    <div class="links">
+      <a href="mailto:arfourn@clemson.edu"><small>Email</small><span>arfourn@clemson.edu</span></a>
+      <a href="https://www.linkedin.com/in/ayden-fournier" target="_blank" rel="noopener"><small>LinkedIn</small><span>linkedin.com/in/ayden-fournier</span></a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Ayden Fournier</span><span>Clemson, SC</span></div></footer>
+
+<script>
+{
+const jobs=[
+  {when:"Spring 2027",sub:"Upcoming",title:"Co-op, Rotation 3",org:"Itron",next:true,
+   pts:["Returning to Itron for my third co-op rotation."],tags:[]},
+  {when:"May – Jul 2026",sub:"Rotation 2",title:"Manufacturing Engineer Co-op",org:"Itron · Clemson Cooperative Education Program",
+   pts:["Designed a manufacturing station and its bill of materials that improved OEE, quality and production capacity, delivering $112,000 in annual cost savings.",
+        "Ran a manual CMM to tighten tolerance stack-up and improve OEE on existing stations.",
+        "Designed a de-soldering station for tech repair, with a material selection process balancing thermal resistance, electrical insulation and structural integrity."],
+   tags:["Station design","BOM","CMM","OEE","Material selection"]},
+  {when:"Aug – Dec 2025",sub:"Rotation 1",title:"Manufacturing Engineer Co-op",org:"Itron · Clemson Cooperative Education Program",
+   pts:["Managed a $45k project to prevent bottlenecks across manufacturing lines; identified $46.5k in annual cost savings and built the BOM for its capital request.",
+        "Redesigned the end-of-arm tool for a Stäubli TX2-90L robot, cutting weight from 13.7 kg to 10.8 kg to extend robot life and sustain a $74k cost-savings project.",
+        "Designed safety guarding around a station to meet new safety requirements, avoiding audit findings and downtime."],
+   tags:["Robotics","EOAT","Safety guarding","Project management"]},
+  {when:"Jun 2024 – Mar 2025",sub:"Volunteer",title:"Group and Project Member",org:"Clemson Engineers for Developing Communities",
+   pts:["Surveyed and sketched sites to build a ground elevation layout.",
+        "Coordinated with the team, stakeholders and assistant project manager directors, and scheduled review meetings.",
+        "Earned a CITI Program certification in Social and Behavioral Science Research."],
+   tags:["Surveying","Stakeholders","CITI certified"]}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`
+  <article class="job${j.next?' next':''}">
+    <div class="when"><b>${j.when}</b>${j.sub}</div>
+    <div>
+      <h3>${j.title}</h3>
+      <p class="org">${j.org}</p>
+      <ul>${j.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
+      ${j.tags.length?`<div class="chips">${j.tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div>`:''}
+    </div>
+  </article>`).join('');
+
+const W='#ffffff',O='#f56600',P='#3e1f63',L='#6a3fa0';
+const pics={
+  station:`<svg viewBox="0 0 320 160"><rect x="40" y="96" width="240" height="14" rx="7" fill="${P}" stroke="${W}" stroke-width="2"/><path d="M60 110v34M260 110v34" stroke="${W}" stroke-width="2"/><rect x="120" y="30" width="80" height="58" rx="4" fill="none" stroke="${W}" stroke-width="2"/><path d="M160 30v28" stroke="${O}" stroke-width="4"/><rect x="146" y="58" width="28" height="12" fill="${O}"/><rect x="70" y="78" width="30" height="18" fill="${L}" stroke="${W}"/><rect x="146" y="78" width="30" height="18" fill="${O}"/><rect x="222" y="78" width="30" height="18" fill="${L}" stroke="${W}"/><text x="160" y="22" fill="${W}" font-size="13" text-anchor="middle" font-family="Archivo Narrow,sans-serif">$112k / yr saved</text></svg>`,
+  eoat:`<svg viewBox="0 0 320 160"><rect x="110" y="20" width="100" height="18" rx="3" fill="${W}"/><rect x="90" y="38" width="140" height="20" rx="3" fill="${O}"/><circle cx="120" cy="48" r="5" fill="${P}"/><circle cx="145" cy="48" r="5" fill="${P}"/><circle cx="175" cy="48" r="5" fill="${P}"/><circle cx="200" cy="48" r="5" fill="${P}"/><path d="M100 58v54h16v-36M220 58v54h-16v-36" fill="${W}" stroke="${P}" stroke-width="2"/><rect x="128" y="112" width="64" height="26" rx="3" fill="${L}" stroke="${W}" stroke-width="2"/><text x="262" y="70" fill="${W}" font-size="13" text-anchor="middle" font-family="Archivo Narrow,sans-serif">13.7 kg</text><text x="262" y="92" fill="${O}" font-size="16" text-anchor="middle" font-family="Archivo Narrow,sans-serif" font-weight="600">10.8 kg</text></svg>`,
+  guard:`<svg viewBox="0 0 320 160"><rect x="60" y="30" width="200" height="110" fill="none" stroke="${O}" stroke-width="3"/>${[80,100,120,140,160,180,200,220,240].map(x=>`<path d="M${x} 30v110" stroke="${W}" stroke-opacity=".35"/>`).join('')}${[52,74,96,118].map(y=>`<path d="M60 ${y}h200" stroke="${W}" stroke-opacity=".35"/>`).join('')}<rect x="130" y="80" width="60" height="60" fill="${L}" stroke="${W}" stroke-width="2"/><path d="M160 46l18 30h-36z" fill="${O}"/><text x="160" y="72" fill="${P}" font-size="14" text-anchor="middle" font-weight="800">!</text></svg>`,
+  solder:`<svg viewBox="0 0 320 160"><rect x="70" y="100" width="180" height="24" rx="4" fill="${L}" stroke="${W}" stroke-width="2"/><rect x="100" y="86" width="120" height="14" fill="#2f8f5b" stroke="${W}"/>${[115,135,155,175,195].map(x=>`<rect x="${x}" y="78" width="10" height="8" fill="${W}"/>`).join('')}<path d="M210 20l-40 56" stroke="${W}" stroke-width="8" stroke-linecap="round"/><path d="M172 72l-6 10" stroke="${O}" stroke-width="4" stroke-linecap="round"/><path d="M150 60q-6 -10 0 -20M140 64q-6 -10 0 -20" stroke="${O}" stroke-width="2" fill="none"/></svg>`,
+  survey:`<svg viewBox="0 0 320 160"><path d="M20 120C80 100 110 70 160 80S250 120 300 90" stroke="${O}" stroke-width="3" fill="none"/><path d="M20 135C80 118 110 92 160 100S250 135 300 108" stroke="${W}" stroke-opacity=".35" fill="none"/><path d="M20 105C80 82 110 50 160 60S250 105 300 72" stroke="${W}" stroke-opacity=".35" fill="none"/><path d="M90 30l-14 60M90 30l14 60M90 30v60" stroke="${W}" stroke-width="2"/><rect x="80" y="20" width="20" height="12" fill="${O}"/><circle cx="230" cy="104" r="4" fill="${W}"/><circle cx="160" cy="80" r="4" fill="${W}"/><circle cx="270" cy="100" r="4" fill="${W}"/></svg>`
+};
+const cards=[
+  {pic:'station',k:'Co-op, Rotation 2',t:'Manufacturing station design',d:'Designed a new manufacturing station and its full bill of materials to raise OEE, part quality and production capacity.',r:'<b>$112,000</b> in annual cost savings'},
+  {pic:'eoat',k:'Co-op, Rotation 1',t:'Lightweight end-of-arm tool',d:'Redesigned the end-of-arm tool for a Stäubli TX2-90L six-axis robot to cut payload and extend the robot\'s service life.',r:'<b>13.7 → 10.8 kg</b>, sustaining a $74k savings project'},
+  {pic:'solder',k:'Co-op, Rotation 2',t:'De-soldering station for tech repair',d:'Engineered a material selection process that balanced thermal resistance, electrical insulation and structural integrity.',r:'<b>Safer, purpose-built</b> repair workstation'},
+  {pic:'guard',k:'Co-op, Rotation 1',t:'Station safety guarding',d:'Designed guarding around a production station to meet new safety requirements before they could cause audit findings.',r:'<b>Compliance</b> without line downtime'},
+  {pic:'survey',k:'Engineers for Developing Communities',t:'Site survey and elevation layout',d:'Surveyed and sketched project sites to produce a ground elevation layout used by the team and stakeholders.',r:'<b>CITI</b> research certification earned'}
+];
+document.getElementById('cards').innerHTML=cards.map(c=>`
+  <article class="card">
+    <div class="pic" aria-hidden="true">${pics[c.pic]}</div>
+    <div class="bd">
+      <p class="lab" style="margin:0">${c.k}</p>
+      <h3>${c.t}</h3>
+      <p>${c.d}</p>
+      <div class="res">${c.r}</div>
+    </div>
+  </article>`).join('');
+
+const lv={Proficient:95,Intermediate:68,Basic:40};
+const sk=[['SolidWorks','Proficient'],['Microsoft Teams','Proficient'],['Creo','Intermediate'],['3D printing','Intermediate'],['Excel','Intermediate'],['Bill of materials','Basic'],['CMM','Basic'],['Sheet metal','Basic'],['MATLAB','Basic'],['Vendor relationships','Basic']];
+document.getElementById('sk').innerHTML=sk.map(([n,l])=>`
+  <div class="row"><span class="n">${n}</span><span class="l">${l}</span>
+  <div class="bar" role="img" aria-label="${n}: ${l}"><i class="${l==='Proficient'?'':'m'}" style="width:${lv[l]}%"></i></div></div>`).join('');
+}
+</script>
+</body>
+</html>
