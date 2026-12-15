@@ -499,10 +499,12 @@ document.getElementById('cases').addEventListener('click',e=>{const b=e.target.c
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('x'))lb.close();const d=e.target.dataset.d;if(d){ci=(ci+ +d+cur.imgs.length)%cur.imgs.length;show()}});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ci=(ci+(e.key==='ArrowRight'?1:-1)+cur.imgs.length)%cur.imgs.length;show()}});
 
-const cards=[
+// Parked projects: hidden for now, to be expanded into full case studies later.
+const parked=[
   {pic:'eoat',k:'Co-op, Rotation 1',t:'Lightweight end-of-arm tool',d:'Redesigned the end-of-arm tool for a Stäubli TX2-90L six-axis robot to cut payload and extend the robot\'s service life.',r:'<b>13.7 → 10.8 kg</b>, sustaining a $74k savings project'},
   {pic:'solder',k:'Co-op, Rotation 2',t:'De-soldering station for tech repair',d:'Engineered a material selection process that balanced thermal resistance, electrical insulation and structural integrity.',r:'<b>Safer, purpose-built</b> repair workstation'}
 ];
+const cards=[];
 const miniHTML=c=>`<div class="mini"><div><p>${c.d}</p><p class="status">${c.r}</p></div><div class="pic" aria-hidden="true">${pics[c.pic]}</div></div>`;
 const all=[...cases.map(c=>({...c,one:c.sum,res:'<b>$112k</b> projected / yr',body:caseHTML(c)})),
   ...cards.map((c,i)=>({...c,id:'project-'+(i+2),one:c.d,res:c.r,body:miniHTML(c)}))];
