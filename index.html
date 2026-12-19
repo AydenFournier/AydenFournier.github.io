@@ -171,6 +171,8 @@ nav ul a:hover,nav ul a:focus-visible{background:rgba(255,255,255,.12)}
 .ed li{padding:12px 16px;background:rgba(255,255,255,.08);border-radius:8px}
 .ed li b{display:block}
 .ed li span{font-size:15px;color:#d7cce5}
+.ed .cw{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:5px}
+.ed .cw li{padding:3px 9px;background:rgba(255,255,255,.1);border-radius:999px;font-size:12px;line-height:1.4}
 .cert{margin-top:22px;padding:18px;border:2px solid var(--org);border-radius:10px}
 .cert b{font-size:19px}
 @media(max-width:820px){.ed{grid-template-columns:minmax(0,1fr)}}
@@ -239,7 +241,7 @@ footer .wrap{padding-top:20px;padding-bottom:20px;display:flex;flex-wrap:wrap;ju
   <div class="wrap">
     <div>
       <h1>Ayden Fournier</h1>
-      <p class="lede">Mechanical engineering student at <b>Clemson University</b>. I'm aiming for a full-time role as a manufacturing engineer in manufacturing, energy or defense after I graduate in spring 2028.</p>
+      <p class="lede">Mechanical engineering student at <b>Clemson University</b>. I'm aiming for a full-time role as a manufacturing engineer in manufacturing, energy, or defense after I graduate in spring 2028.</p>
       <div class="btns">
         <a class="btn p" href="#projects">See my projects</a>
         <a class="btn s" href="mailto:arfourn@clemson.edu">Email me</a>
@@ -316,7 +318,7 @@ footer .wrap{padding-top:20px;padding-bottom:20px;display:flex;flex-wrap:wrap;ju
   <div class="wrap">
     <div class="fig" role="listitem"><b>$112k</b><span>projected annual savings from a station I designed</span></div>
     <div class="fig" role="listitem"><b>21%</b><span>lighter robot end-of-arm tool</span></div>
-    <div class="fig" role="listitem"><b>3.71</b><span>GPA, Clemson ME</span></div>
+    <div class="fig" role="listitem"><b>3.64</b><span>GPA, Clemson ME</span></div>
     <div class="fig" role="listitem"><b>3</b><span>co-op rotations, third starting spring 2027</span></div>
   </div>
 </div>
@@ -359,7 +361,9 @@ footer .wrap{padding-top:20px;padding-bottom:20px;display:flex;flex-wrap:wrap;ju
     <div>
       <p class="lab">Education</p>
       <h2>Clemson University</h2>
-      <p>Bachelor of Science in Mechanical Engineering, expected spring 2028. Currently a junior, 3.71 GPA.</p>
+      <p>Bachelor of Science in Mechanical Engineering, expected spring 2028. Currently a junior, 3.64 GPA, with a 4.00 semester in spring 2026.</p>
+      <p class="lab" style="margin-top:22px">Relevant coursework</p>
+      <ul class="cw"><li>Manufacturing Processes</li><li>Fundamentals of Machine Design</li><li>Design of Mechanical Systems</li><li>Mechanics of Materials</li><li>Intro to Materials Science</li><li>Thermodynamics</li><li>Fluid Mechanics</li><li>Heat Transfer</li><li>Modeling and Analysis of Dynamic Systems</li><li>Numerical Methods for Engineers</li><li>Statistics for Science and Engineering</li><li>Basic Electrical Engineering and Lab</li><li>Mechanical Engineering Labs I and II</li><li>Technical Communication</li></ul>
       <div class="cert"><b>Certified SolidWorks Associate</b><p style="margin:4px 0 0">Dassault Systèmes, December 2023</p></div>
     </div>
     <div>
@@ -453,7 +457,7 @@ const cases=[
   {id:'cotter-pin-station',k:'Co-op, Rotation 2 · Itron',t:'Cotter Pin Station',
    sum:'A semi-automated station that spreads all eight cotter pins on an assembly at once, replacing hand-held pneumatic tools that could no longer be supported.',
    status:'<b>In progress.</b> Parts were ordered at the end of rotation 2. I\'ll build and validate the station during rotation 3 in spring 2027.',
-   pic:'pins',
+   pic:'pins',res:'<b>$112k</b> projected / yr',
    problem:'Each assembly on this line needs eight cotter pins inserted and spread. Operators did this by hand, spreading the pins one at a time with hand-held pneumatic tools. The tools\' original supplier went out of business, so there were no replacements or spare parts. As the existing tools wore out, the line risked inconsistent spreads and, eventually, a step that couldn\'t be done at all. Spreading eight pins one by one was also the slowest step in the assembly, making it the line\'s bottleneck. Its long cycle time capped how many assemblies the line could produce and pulled down OEE (overall equipment effectiveness).',
    solution:'Management proposed a new approach: rather than replace the hand tool, build a station that changes how the job is done. The operator still inserts all eight pins by hand, then the station spreads all eight at once. I took that concept through detailed design. The A2 tool steel spreading tooling is driven by two pneumatic pistons, one on each side, so both rows of pins are spread together. Under each pin, a spring-loaded aligner holds the cotter pin in position as it is pressed. Once the pin starts to spread, the spreading force pushes the aligner back down, so the pin can be spread fully. A top plate with an access opening keeps the operator\'s hands clear of the moving parts. I used the CMM to measure the working distance between the cotter pins, which set how much room the tooling had, and later to validate the parts we received from vendors. I also used GrabCAD Print for the 3D-printed parts. Spreading all eight pins in one cycle cuts the time spent at the bottleneck step, which raises OEE and the capacity of the whole line.',
    cons:[
@@ -469,6 +473,26 @@ const cases=[
     {src:'img/cotter-6.webp',cap:'Close-up of the pin pockets and the green spring-loaded aligners'},
     {src:'img/cotter-2.webp',cap:'Front view: top plate on four posts over the mechanism'},
     {src:'img/cotter-3.webp',cap:'Side view with the pneumatic pistons below the tooling'}
+   ]},
+  {id:'eoat-redesign',k:'Co-op, Rotation 1 · Itron',t:'Lightweight End-of-Arm Tool',
+   sum:'A lighter end-of-arm tool for a Stäubli TX2-90L robot, so it could run faster on an automated line without shortening its life.',
+   pic:'eoat',res:'<b>13.7 → 10.8 kg</b>',
+   problem:'A Stäubli TX2-90L robot was the bottleneck on an automated assembly line. To relieve it, the controls and process engineers planned to increase the robot\'s speed as part of a $74k cost-savings initiative. However, analysis showed that running at higher speed with the existing end-of-arm tool (EOAT) would significantly shorten the robot\'s service life. Two options were evaluated: redesigning the pallets that carry the assembly, or redesigning the EOAT. New pallets would require replacing the entire pallet set and modifying every robot head that handles them, while a new EOAT affected only a single robot. Redesigning the EOAT was the most efficient path to protect the robot and keep the $74k initiative on track.',
+   solution:'I began by analyzing the existing EOAT and classifying each feature as critical or non-critical. The original material choices, redundant parts, and the clearance between the top of the EOAT and the pallet were all identified as non-critical, which created opportunities to reduce weight. During a design review, a fellow engineer recommended involving Schunk to help select the gripper piston. Working with the Schunk vendor, the team selected the piston and replaced its standard fingers with custom, weight-optimized finger designs. Following a final design review, I released the drawings to the machine shop, and the co-op who succeeded me completed the installation on the automated cell line.',
+   cons:[
+    '<b>Weight.</b> The robot lifts the A2 tool steel pallet, which makes up most of the payload. Since the pallets could not change, I cut weight from the EOAT through redesign and material changes, taking it from 13.7 to 10.8 kg.',
+    '<b>Technician support.</b> Switching the alignment parts from A2 to Delrin means replacing them twice a year, so I worked with technicians to schedule those changes.',
+    '<b>Gripper piston selection.</b> A fellow engineer connected me with a Schunk engineer to choose the right gripper piston.',
+    '<b>Manufacturability.</b> I worked with the in-house machinist on materials and machinability, which shaped my redesigns and sharpened my CAD drawing skills.'],
+   imgs:[
+    {src:'img/eoat-1.webp',cap:'Redesigned EOAT in SolidWorks: two fingers on a Schunk parallel gripper'},
+    {src:'img/eoat-2.webp',cap:'Front view of the EOAT with the fingers open'},
+    {src:'img/eoat-3.webp',cap:'EOAT from above, showing the robot mounting flange and pockets cut into the fingers'},
+    {src:'img/eoat-4.webp',cap:'EOAT positioned over the pallet and assembly it handles'},
+    {src:'img/eoat-5.webp',cap:'EOAT over the pallet from the opposite side'},
+    {src:'img/eoat-6.webp',cap:'Front view of the EOAT straddling the assembly on the pallet'},
+    {src:'img/eoat-7.webp',cap:'Side view of the EOAT over the pallet'},
+    {src:'img/eoat-8.webp',cap:'Top view: the fingers reach around the assembly to the pallet'}
    ]}
 ];
 const pinsArt=`<svg viewBox="0 0 560 300" font-family="Archivo Narrow,Archivo,sans-serif"><rect width="560" height="300" fill="${P}"/>`+
@@ -482,15 +506,15 @@ const caseHTML=c=>`
   <div class="cs">
     <div>
       <p class="sum">${c.sum}</p>
-      <p class="status">${c.status}</p>
+      ${c.status?`<p class="status">${c.status}</p>`:''}
     </div>
-    <div class="gal">${c.imgs&&c.imgs.length?`<figure><button data-c="${c.id}" data-i="0" aria-label="Enlarge image"><img src="${c.imgs[0].src}" alt="${c.imgs[0].cap}"></button><figcaption>${c.imgs[0].cap}</figcaption></figure>`:pinsArt}</div>
+    <div class="gal">${c.imgs&&c.imgs.length?`<figure><button data-c="${c.id}" data-i="0" aria-label="Enlarge image"><img src="${c.imgs[0].src}" alt="${c.imgs[0].cap}"></button><figcaption>${c.imgs[0].cap}</figcaption></figure>`:(c.pic==='pins'?pinsArt:pics[c.pic])}</div>
     ${c.imgs&&c.imgs.length>1?`<div class="thumbs">${c.imgs.slice(1).map((m,i)=>`<button data-c="${c.id}" data-i="${i+1}" aria-label="Enlarge: ${m.cap}"><img src="${m.src}" alt="${m.cap}" loading="lazy"></button>`).join('')}</div>`:''}
     <div class="parts">
       <div><h4>Problem</h4><p>${c.problem}</p></div>
-      <div><h4>Solution</h4><p>${c.solution}</p></div>
-      <div><h4>Design constraints</h4><ul>${c.cons.map(x=>`<li>${x}</li>`).join('')}</ul></div>
-      <div><h4>Tools and software</h4><div class="chips" style="margin:0">${c.tools.map(t=>`<span class="chip">${t}</span>`).join('')}</div></div>
+      ${c.solution?`<div><h4>Solution</h4><p>${c.solution}</p></div>`:''}
+      ${c.cons?`<div><h4>Design constraints</h4><ul>${c.cons.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+      ${c.tools?`<div><h4>Tools and software</h4><div class="chips" style="margin:0">${c.tools.map(t=>`<span class="chip">${t}</span>`).join('')}</div></div>`:''}
     </div>
   </div>`;
 const lb=document.getElementById('lb');let cur=null,ci=0;
@@ -506,7 +530,7 @@ const parked=[
 ];
 const cards=[];
 const miniHTML=c=>`<div class="mini"><div><p>${c.d}</p><p class="status">${c.r}</p></div><div class="pic" aria-hidden="true">${pics[c.pic]}</div></div>`;
-const all=[...cases.map(c=>({...c,one:c.sum,res:'<b>$112k</b> projected / yr',body:caseHTML(c)})),
+const all=[...cases.map(c=>({...c,one:c.sum,body:caseHTML(c)})),
   ...cards.map((c,i)=>({...c,id:'project-'+(i+2),one:c.d,res:c.r,body:miniHTML(c)}))];
 const box=document.getElementById('cases');
 box.innerHTML=all.map((c,i)=>`
@@ -549,7 +573,7 @@ document.getElementById('rp').innerHTML=folders.map(f=>`
     <div class="fold">${f.items.length?`<ul class="rlist">${f.items.map(card).join('')}</ul>`:'<p class="rempty">Reports coming soon.</p>'}</div>
   </details>`).join('');
 
-const sk=[['SolidWorks','Proficient'],['Microsoft Teams','Proficient'],['Microsoft Word','Proficient'],['Creo','Intermediate'],['3D printing','Intermediate'],['Excel','Intermediate'],['Bill of materials','Basic'],['CMM','Basic'],['Sheet metal','Basic'],['MATLAB','Basic'],['Simulink','Basic'],['Vendor relationships','Basic']];
+const sk=[['SolidWorks','Proficient'],['Microsoft Teams','Proficient'],['Microsoft Word','Proficient'],['Creo','Intermediate'],['3D printing','Intermediate'],['Excel','Intermediate'],['Poka-yoke','Intermediate'],['Bill of materials','Basic'],['CMM','Basic'],['Sheet metal','Basic'],['MATLAB','Basic'],['Simulink','Basic'],['Lean manufacturing','Basic'],['Vendor relationships','Basic']];
 document.getElementById('sk').innerHTML=sk.map(([n,l])=>`
   <div class="row"><span class="n">${n}</span><span class="l${l==='Proficient'?' p':''}">${l}</span></div>`).join('');
 }
